@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 2974 · Home Guardian · Savings</title><meta name="description" content="Small cuts at home, real money kept">
+<style>
+:root{--c:#166534;--soft:#f0fdf4}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.bar{height:14px;background:#e7e5e4;border-radius:7px;overflow:hidden}.bar div{height:100%;background:var(--c)}
+</style></head><body class="layout4">
+<header><div class="icon">🐷</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="savings"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 2974 · <a href="https://allyxzs.github.io/ara2999/" id="home"></a></footer>
+<script>
+const D={"num": 2974, "role": 4, "theme": "savings", "kind": "savings", "content": {"facts": [{"en": "The savings amounts here are rough monthly estimates; your real result depends on prices, habits and home size.", "es": "Los montos de ahorro aquí son estimaciones mensuales aproximadas; tu resultado real depende de precios, hábitos y tamaño de la casa.", "pt": "Os valores de economia aqui são estimativas mensais aproximadas; o resultado real depende de preços, hábitos e tamanho da casa."}, {"en": "LED bulbs use far less energy than old incandescent bulbs and last much longer, cutting both the bill and replacements.", "es": "Las bombillas LED consumen mucha menos energía que las incandescentes antiguas y duran mucho más, reduciendo la factura y los reemplazos.", "pt": "Lâmpadas LED consomem bem menos energia que as incandescentes antigas e duram muito mais, reduzindo a conta e as trocas."}, {"en": "A dripping faucet can waste many liters of water a day, so fixing leaks saves water and money at once.", "es": "Un grifo que gotea puede desperdiciar muchos litros de agua al día, así que arreglar fugas ahorra agua y dinero a la vez.", "pt": "Uma torneira pingando pode desperdiçar muitos litros de água por dia, então consertar vazamentos economiza água e dinheiro ao mesmo tempo."}, {"en": "Planning meals and a shopping list reduces impulse buying and food thrown away at the end of the week.", "es": "Planificar las comidas y hacer una lista de compras reduce las compras impulsivas y la comida desechada al final de la semana.", "pt": "Planejar as refeições e fazer lista de compras reduz compras por impulso e comida jogada fora no fim da semana."}, {"en": "Subscriptions forgotten on the card add up; reviewing them every few months often frees money without any sacrifice.", "es": "Las suscripciones olvidadas en la tarjeta suman bastante; revisarlas cada pocos meses suele liberar dinero sin sacrificio.", "pt": "Assinaturas esquecidas no cartão somam bastante; revisá-las a cada poucos meses costuma liberar dinheiro sem sacrifício."}, {"en": "Standby devices still draw some power, so switching off power strips at night trims the electricity bill a little.", "es": "Los aparatos en modo de espera aún consumen algo de energía, así que apagar las regletas de noche reduce un poco la factura de luz.", "pt": "Aparelhos em stand-by ainda consomem um pouco de energia, então desligar filtros de linha à noite reduz um pouco a conta de luz."}], "items": [{"amount": 30, "detail": {"en": "Replace the most-used bulbs first; estimated saving, varies with hours of use and energy price.", "es": "Cambia primero las bombillas más usadas; ahorro estimado, varía con las horas de uso y el precio de la energía.", "pt": "Troque primeiro as lâmpadas mais usadas; economia estimada, varia com as horas de uso e o preço da energia."}, "name": {"en": "Switch to LED lighting", "es": "Cambiar a iluminación LED", "pt": "Trocar para iluminação LED"}}, {"amount": 50, "detail": {"en": "Review card statements, cancel what you no longer use; estimated saving from one or two services.", "es": "Revisa el resumen de la tarjeta y cancela lo que ya no usas; ahorro estimado de uno o dos servicios.", "pt": "Revise a fatura do cartão e cancele o que não usa mais; economia estimada de um ou dois serviços."}, "name": {"en": "Cancel unused subscriptions", "es": "Cancelar suscripciones sin uso", "pt": "Cancelar assinaturas não usadas"}}, {"amount": 150, "detail": {"en": "Plan the week's meals, check the pantry and buy only the list; estimated saving on waste and impulses.", "es": "Planifica las comidas de la semana, revisa la despensa y compra solo la lista; ahorro estimado en desperdicio e impulsos.", "pt": "Planeje as refeições da semana, confira a despensa e compre só a lista; economia estimada em desperdício e impulsos."}, "name": {"en": "Meal planning and shopping list", "es": "Planificación de comidas y lista de compras", "pt": "Planejamento de refeições e lista de compras"}}, {"amount": 40, "detail": {"en": "Fix dripping faucets, run full laundry loads and shorten showers; estimated saving on the water bill.", "es": "Arregla grifos que gotean, lava con la lavadora llena y acorta las duchas; ahorro estimado en la factura del agua.", "pt": "Conserte torneiras pingando, lave roupas com a máquina cheia e reduza o banho; economia estimada na conta de água."}, "name": {"en": "Fix leaks and save water", "es": "Arreglar fugas y ahorrar agua", "pt": "Consertar vazamentos e economizar água"}}, {"amount": 200, "detail": {"en": "Swap two delivery meals a week for simple home cooking; estimated saving, depends on your orders.", "es": "Cambia dos comidas a domicilio por semana por cocina casera sencilla; ahorro estimado, depende de tus pedidos.", "pt": "Troque duas refeições de delivery por semana por comida caseira simples; economia estimada, depende dos seus pedidos."}, "name": {"en": "Cook at home more often", "es": "Cocinar en casa más a menudo", "pt": "Cozinhar em casa com mais frequência"}}, {"amount": 15, "detail": {"en": "Use power strips with a switch for TV and chargers and turn them off at night; small estimated saving.", "es": "Usa regletas con interruptor para la TV y cargadores y apágalas de noche; pequeño ahorro estimado.", "pt": "Use filtros de linha com interruptor para TV e carregadores e desligue à noite; pequena economia estimada."}, "name": {"en": "Cut standby power", "es": "Recortar el consumo en espera", "pt": "Cortar o consumo em stand-by"}}], "name": {"en": "Savings", "es": "Ahorros", "pt": "Economias"}, "quiz": [{"answer": 1, "options": [{"en": "Guaranteed results for everyone", "es": "Resultados garantizados para todos", "pt": "Resultados garantidos para todo mundo"}, {"en": "Rough monthly estimates", "es": "Estimaciones mensuales aproximadas", "pt": "Estimativas mensais aproximadas"}, {"en": "Official government rates", "es": "Tarifas oficiales del gobierno", "pt": "Tarifas oficiais do governo"}], "q": {"en": "What are the savings amounts in this theme?", "es": "¿Qué son los montos de ahorro en este tema?", "pt": "O que são os valores de economia neste tema?"}}, {"answer": 0, "options": [{"en": "They use less energy and last longer", "es": "Consumen menos energía y duran más", "pt": "Consomem menos energia e duram mais"}, {"en": "They heat the house", "es": "Calientan la casa", "pt": "Aquecem a casa"}, {"en": "They use more water", "es": "Usan más agua", "pt": "Usam mais água"}], "q": {"en": "Why switch to LED bulbs?", "es": "¿Por qué cambiar a bombillas LED?", "pt": "Por que trocar para lâmpadas LED?"}}, {"answer": 2, "options": [{"en": "Shopping while hungry without a list", "es": "Comprar con hambre y sin lista", "pt": "Comprar com fome e sem lista"}, {"en": "Buying only the largest packages", "es": "Comprar solo los paquetes más grandes", "pt": "Comprar só as embalagens maiores"}, {"en": "Planning meals and using a shopping list", "es": "Planificar comidas y usar una lista de compras", "pt": "Planejar refeições e usar lista de compras"}], "q": {"en": "What helps reduce food waste and impulse buying?", "es": "¿Qué ayuda a reducir el desperdicio de comida y las compras impulsivas?", "pt": "O que ajuda a reduzir desperdício de comida e compras por impulso?"}}], "tagline": {"en": "Small cuts at home, real money kept", "es": "Pequeños recortes en casa, dinero real guardado", "pt": "Pequenos cortes em casa, dinheiro de verdade guardado"}, "terms": [{"def": {"en": "A plan that matches income to spending categories for a period, usually a month.", "es": "Un plan que reparte los ingresos entre categorías de gasto en un período, por lo general un mes.", "pt": "Um plano que distribui a renda entre categorias de gasto num período, geralmente um mês."}, "term": {"en": "Budget", "es": "Presupuesto", "pt": "Orçamento"}}, {"def": {"en": "Expenses that stay similar every month, like rent, internet and insurance.", "es": "Gastos parecidos cada mes, como alquiler, internet y seguro.", "pt": "Despesas parecidas todo mês, como aluguel, internet e seguro."}, "term": {"en": "Fixed costs", "es": "Costos fijos", "pt": "Custos fixos"}}, {"def": {"en": "Money set aside for unexpected expenses, ideally covering a few months of basic costs.", "es": "Dinero guardado para imprevistos, idealmente cubriendo algunos meses de costos básicos.", "pt": "Dinheiro guardado para imprevistos, idealmente cobrindo alguns meses de custos básicos."}, "term": {"en": "Emergency fund", "es": "Fondo de emergencia", "pt": "Reserva de emergência"}}, {"def": {"en": "An approximate value based on typical conditions, not a guaranteed result.", "es": "Un valor aproximado basado en condiciones típicas, no un resultado garantizado.", "pt": "Um valor aproximado baseado em condições típicas, não um resultado garantido."}, "term": {"en": "Estimate", "es": "Estimación", "pt": "Estimativa"}}], "unit": {"en": "BRL/month", "es": "BRL/mes", "pt": "R$/mês"}}, "str": {"en": {"facts": "Home facts", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Theme tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "total": "Total", "selected": "Selected", "glossary": "Key terms", "servings": "Servings / guests", "scaled": "Scaled amounts", "width": "Room width (m)", "length": "Room length (m)", "area": "Room area (m²):", "piece": "Piece", "share": "of the room", "lux": "Target light (lux)", "lumens": "Lumens needed (approx.):", "wake": "Wake-up time", "bedtimes": "Suggested bedtimes (90-min cycles + ~14 min to fall asleep):", "cycles": "cycles", "add": "Add", "item": "Item", "qty": "Qty", "price": "Price each", "records": "My records", "remove": "Remove", "grandTotal": "Estimated total:", "reference": "Reference list", "volume": "Home volume to pack (m³)", "boxVol": "Box volume (m³)", "boxes": "Boxes needed (approx.):", "goal": "Savings goal (BRL)", "months": "Months", "monthly": "Save per month:", "pagesLeft": "Pages left", "pagesDay": "Pages per day", "days": "Days to finish:", "finish": "Finish date (approx.):", "plan": "My plan", "generate": "Generate", "checklist": "Checklist", "logTitle": "Title", "logDetail": "Detail"}, "pt": {"facts": "Fatos da casa", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta do tema", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "total": "Total", "selected": "Selecionado", "glossary": "Termos-chave", "servings": "Porções / convidados", "scaled": "Quantidades ajustadas", "width": "Largura do cômodo (m)", "length": "Comprimento do cômodo (m)", "area": "Área do cômodo (m²):", "piece": "Móvel", "share": "do cômodo", "lux": "Luz desejada (lux)", "lumens": "Lúmens necessários (aprox.):", "wake": "Hora de acordar", "bedtimes": "Horários sugeridos para dormir (ciclos de 90 min + ~14 min para adormecer):", "cycles": "ciclos", "add": "Adicionar", "item": "Item", "qty": "Qtd.", "price": "Preço unitário", "records": "Meus registros", "remove": "Remover", "grandTotal": "Total estimado:", "reference": "Lista de referência", "volume": "Volume a embalar (m³)", "boxVol": "Volume da caixa (m³)", "boxes": "Caixas necessárias (aprox.):", "goal": "Meta de economia (R$)", "months": "Meses", "monthly": "Guardar por mês:", "pagesLeft": "Páginas restantes", "pagesDay": "Páginas por dia", "days": "Dias para terminar:", "finish": "Data de término (aprox.):", "plan": "Meu plano", "generate": "Gerar", "checklist": "Checklist", "logTitle": "Título", "logDetail": "Detalhe"}, "es": {"facts": "Datos del hogar", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta del tema", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "total": "Total", "selected": "Seleccionado", "glossary": "Términos clave", "servings": "Porciones / invitados", "scaled": "Cantidades ajustadas", "width": "Ancho de la habitación (m)", "length": "Largo de la habitación (m)", "area": "Área de la habitación (m²):", "piece": "Mueble", "share": "de la habitación", "lux": "Luz deseada (lux)", "lumens": "Lúmenes necesarios (aprox.):", "wake": "Hora de despertar", "bedtimes": "Horarios sugeridos para dormir (ciclos de 90 min + ~14 min para dormirse):", "cycles": "ciclos", "add": "Añadir", "item": "Artículo", "qty": "Cant.", "price": "Precio unitario", "records": "Mis registros", "remove": "Quitar", "grandTotal": "Total estimado:", "reference": "Lista de referencia", "volume": "Volumen a embalar (m³)", "boxVol": "Volumen de la caja (m³)", "boxes": "Cajas necesarias (aprox.):", "goal": "Meta de ahorro (BRL)", "months": "Meses", "monthly": "Ahorrar por mes:", "pagesLeft": "Páginas restantes", "pagesDay": "Páginas por día", "days": "Días para terminar:", "finish": "Fecha de fin (aprox.):", "plan": "Mi plan", "generate": "Generar", "checklist": "Lista", "logTitle": "Título", "logDetail": "Detalle"}}, "toolTitle": {"en": "Savings goal calculator", "pt": "Calculadora de meta de economia", "es": "Calculadora de meta de ahorro"}, "roleNames": {"en": "Home Guardian", "pt": "Guardião da Casa", "es": "Guardián de la Casa"}};
+const NS='ara2974:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+function glossary(){return `<h3>${S().glossary}</h3>`+C().terms.map(t=>`<div class="card"><strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</div>`).join('')}
+function reference(){return `<h3>${S().reference}</h3>`+C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong> · ${num(i.amount)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='scale'){
+  const base=C().base||1;
+  el.innerHTML=`<label>${S().servings} <input id="n" type="number" value="${base}" min="1"></label><h3>${S().scaled}</h3><div id="out"></div>`+glossary();
+  const upd=()=>{const f=Math.max(1,+$('n').value||base)/base;
+   $('out').innerHTML=C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong>: ${num(i.amount*f)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')};
+  $('n').oninput=upd;upd();
+ }
+ else if(k==='checklist'){
+  const done=JSON.parse(localStorage.getItem(NS+'plan')||'[]');
+  el.innerHTML=`<h3>${S().checklist}</h3>`+C().items.map((i,x)=>`<label><input type="checkbox" class="ck" value="${x}" ${done.includes(x)?'checked':''}> <strong>${escH(i.name[lang])}</strong> · ${num(i.amount)} ${escH(C().unit[lang])}<br><small>${escH(i.detail[lang])}</small></label>`).join('')+
+  `<div class="bar"><div id="bar" style="width:0%"></div></div><p id="tot"></p><button id="gen">${S().generate}</button><div class="card" id="out"></div>`+glossary();
+  const upd=()=>{const sel=[...el.querySelectorAll('.ck:checked')];const tot=sel.reduce((a,y)=>a+C().items[y.value].amount,0);
+   $('bar').style.width=(sel.length/C().items.length*100)+'%';
+   $('tot').textContent=S().selected+': '+sel.length+'/'+C().items.length+' · '+S().total+': '+num(tot)+' '+C().unit[lang];
+   localStorage.setItem(NS+'plan',JSON.stringify(sel.map(y=>+y.value)))};
+  el.querySelectorAll('.ck').forEach(x=>x.onchange=upd);upd();
+  $('gen').onclick=()=>{const sel=[...el.querySelectorAll('.ck:checked')].map(y=>C().items[y.value].name[lang]);
+   $('out').textContent=S().plan+': '+(sel.join(' → ')||'—')};
+ }
+ else if(k==='area'){
+  el.innerHTML=`<label>${S().width} <input id="w" type="number" value="4" min="0.5" step="0.1"></label>
+  <label>${S().length} <input id="l" type="number" value="5" min="0.5" step="0.1"></label>
+  <label>${S().piece} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${num(i.amount)} m²)</option>`).join('')}</select></label>
+  <div class="card" id="info"></div><p id="out"></p><div class="bar"><div id="bar" style="width:0%"></div></div>`+reference()+glossary();
+  const upd=()=>{const area=Math.max(0.1,+$('w').value)*Math.max(0.1,+$('l').value);const i=C().items[$('sel').value];
+   const pct=Math.min(100,i.amount/area*100);$('bar').style.width=pct+'%';
+   $('info').innerHTML=`<strong>${escH(i.name[lang])}</strong><br><small>${escH(i.detail[lang])}</small>`;
+   $('out').textContent=S().area+' '+num(area)+' · '+i.name[lang]+' = '+num(pct)+'% '+S().share};
+  ['w','l','sel'].forEach(id=>$(id).oninput=upd);upd();
+ }
+ else if(k==='lumens'){
+  el.innerHTML=`<label>${S().width} <input id="w" type="number" value="4" min="0.5" step="0.1"></label>
+  <label>${S().length} <input id="l" type="number" value="5" min="0.5" step="0.1"></label>
+  <label>${S().piece} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${num(i.amount)} lux)</option>`).join('')}</select></label>
+  <label>${S().lux} <input id="lux" type="number" value="300" min="10" step="10"></label><p id="out"></p>`+reference()+glossary();
+  $('sel').onchange=()=>{$('lux').value=C().items[$('sel').value].amount;upd()};
+  const upd=()=>{const area=Math.max(0.1,+$('w').value)*Math.max(0.1,+$('l').value);
+   $('out').textContent=S().area+' '+num(area)+' · '+S().lumens+' '+num(Math.round(area*Math.max(10,+$('lux').value)))};
+  ['w','l','lux'].forEach(id=>$(id).oninput=upd);upd();
+ }
+ else if(k==='sleep'){
+  el.innerHTML=`<label>${S().wake} <input id="wake" type="time" value="07:00"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{const [h,m]=($('wake').value||'07:00').split(':').map(Number);const wake=h*60+m;
+   const opts=[6,5,4].map(c=>{let t=(wake-c*90-14)%1440;if(t<0)t+=1440;
+    return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+' ('+c+' '+S().cycles+')'});
+   $('out').textContent=S().bedtimes+' '+opts.join(' · ')};
+  $('wake').oninput=upd;upd();
+ }
+ else if(k==='shopping'){
+  el.innerHTML=`<label>${S().item} <input id="t1"></label><label>${S().qty} <input id="t2" type="number" value="1" min="1"></label>
+  <label>${S().price} <input id="t3" type="number" value="0" min="0" step="0.01"></label><button id="add">${S().add}</button>
+  <h3>${S().records}</h3><ul id="list"></ul><p id="tot"></p>`+reference()+glossary();
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'shop')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> × ${r.q} — ${num(r.q*r.p)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('tot').textContent=S().grandTotal+' '+num(a.reduce((s,r)=>s+r.q*r.p,0));
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'shop',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'shop')||'[]');
+   a.push({t:$('t1').value,q:Math.max(1,+$('t2').value||1),p:Math.max(0,+$('t3').value||0)});
+   localStorage.setItem(NS+'shop',JSON.stringify(a));$('t1').value='';draw()};
+  draw();
+ }
+ else if(k==='log'){
+  el.innerHTML=`<label>${S().logTitle} <input id="t1"></label><label>${S().logDetail} <input id="t2"></label>
+  <button id="add">${S().add}</button><h3>${S().records}</h3><ul id="list"></ul>`+reference()+glossary();
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> — ${escH(r.d)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'log',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   a.push({t:$('t1').value,d:$('t2').value});localStorage.setItem(NS+'log',JSON.stringify(a));$('t1').value=$('t2').value='';draw()};
+  draw();
+ }
+ else if(k==='boxes'){
+  el.innerHTML=`<label>${S().volume} <input id="vol" type="number" value="6" min="0.1" step="0.1"></label>
+  <label>${S().boxVol} <input id="bv" type="number" value="0.06" min="0.01" step="0.01"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{$('out').textContent=S().boxes+' '+Math.ceil(Math.max(0.1,+$('vol').value)/Math.max(0.01,+$('bv').value))};
+  $('vol').oninput=upd;$('bv').oninput=upd;upd();
+ }
+ else if(k==='savings'){
+  el.innerHTML=`<label>${S().goal} <input id="goal" type="number" value="3000" min="1"></label>
+  <label>${S().months} <input id="mo" type="number" value="12" min="1"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{$('out').textContent=S().monthly+' '+num(Math.max(1,+$('goal').value)/Math.max(1,+$('mo').value))};
+  $('goal').oninput=upd;$('mo').oninput=upd;upd();
+ }
+ else if(k==='reading'){
+  el.innerHTML=`<label>${S().pagesLeft} <input id="pl" type="number" value="240" min="1"></label>
+  <label>${S().pagesDay} <input id="pd" type="number" value="20" min="1"></label><p id="out"></p>`+reference()+glossary();
+  const upd=()=>{const days=Math.ceil(Math.max(1,+$('pl').value)/Math.max(1,+$('pd').value));
+   const d=new Date(Date.now()+days*86400000);
+   $('out').textContent=S().days+' '+days+' · '+S().finish+' '+d.toLocaleDateString()};
+  $('pl').oninput=upd;$('pd').oninput=upd;upd();
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
